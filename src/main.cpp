@@ -1017,6 +1017,9 @@ void setup()
 
     // This must be _after_ service.init because we need our preferences loaded from flash to have proper timeout values
     PowerFSM_setup(); // we will transition to ON in a couple of seconds, FIXME, only do this for cold boots, not waking from SDS
+#if defined(ARCH_ESP32) && !MESHTASTIC_EXCLUDE_BLUETOOTH
+    setBluetoothEnable(true); // start BLE before the 3s PowerFSM BOOT timeout
+#endif
     powerFSMthread = new PowerFSMThread();
 
 #if !HAS_TFT
